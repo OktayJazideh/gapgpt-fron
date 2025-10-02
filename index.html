@@ -16,33 +16,68 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="dark-mode">
-    <button class="btn temp-chat-top-btn" id="temp-chat-top-btn">
-        <i class="fas fa-clock"></i>
-    </button>
     <div class="container-fluid h-100">
         <div class="row h-100">
+            <!-- Sidebar -->
+            <div class="col-auto sidebar" id="sidebar">
+                <div class="sidebar-content">
+                    <div class="sidebar-header">
+                        <button class="btn new-chat-btn">
+                            <i class="fas fa-plus"></i> <span class="label">چت جدید</span>
+                        </button>
+                        <button class="btn toggle-sidebar-btn desktop-toggle" id="toggle-sidebar-desktop">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="chat-history-container">
+                        <ul class="sidebar-list">
+                            <li>
+                                <a href="#">
+                                    <span class="label">گفتگوی امروز</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#">
+                                    <span class="label">سوال درباره کد</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- User Profile Section -->
+                <div class="user-profile-section">
+                    <div class="user-profile-container">
+                        <div class="user-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name label">کاربر گرامی</span>
+                        </div>
+                        <button class="btn user-menu-btn">
+                            <i class="fas fa-ellipsis"></i>
+                             <div class="dropdown-menu user-dropdown-menu">
+                                <div class="dropdown-item"><i class="fas fa-cog"></i> تنظیمات</div>
+                                <div class="dropdown-item text-danger"><i class="fas fa-sign-out-alt"></i> خروج</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
             <!-- Main Chat Area -->
             <div class="col main-content" id="main-content">
                 <!-- Chat Header -->
                 <div class="chat-header">
-                    <h4 class="chat-title">گفتگوی جدید</h4>
-                    <div class="chat-header-actions">
-                        <button class="btn share-btn chat-action-btn">
-                            <i class="fas fa-share-alt"></i>
-                        </button>
-                        <button class="btn more-options-header-btn chat-action-btn">
-                            <i class="fas fa-ellipsis-v"></i>
-                            <div class="dropdown-menu">
-                                <div class="dropdown-item"><i class="fas fa-edit"></i> تغییر نام</div>
-                                <div class="dropdown-item"><i class="fas fa-folder-plus"></i> افزودن به پروژه</div>
-                                <div class="dropdown-divider"></div>
-                                <div class="dropdown-item"><i class="fas fa-archive"></i> آرشیو کردن</div>
-                                <div class="dropdown-item text-danger"><i class="fas fa-trash-alt"></i> حذف کردن</div>
-                            </div>
-                        </button>
-                    </div>
                     <button class="btn toggle-sidebar-btn" id="toggle-sidebar">
                         <i class="fas fa-bars"></i>
+                    </button>
+                    <h4 class="chat-title">
+                        ChatGPT
+                    </h4>
+                    <button class="btn new-chat-mobile-btn">
+                        <i class="fas fa-pen-to-square"></i>
                     </button>
                 </div>
 
@@ -50,50 +85,70 @@
                 <div class="chat-messages" id="chat-messages">
                     <!-- Welcome Message -->
                     <div class="welcome-container text-center">
-                        <h1>ChatGPT</h1>
-                        <div class="row feature-cards">
-                            <div class="col-md-4">
-                                <div class="feature-card">
-                                    <i class="fas fa-lightbulb"></i>
-                                    <h5>پیشنهادات</h5>
-                                    <p>ایده‌های خلاقانه برای محتوا</p>
+                        <div class="logo-container">
+                             <img src="https://logowik.com/content/uploads/images/chatgpt-new-logo3779.logowik.com.webp" alt="ChatGPT Logo" class="chatgpt-logo">
+                        </div>
+                        <div class="row suggestion-cards">
+                            <div class="col-md-6">
+                                <div class="suggestion-card">
+                                    <h5>طراحی یک دیتابیس</h5>
+                                    <p>برای یک فروشگاه آنلاین کتاب</p>
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="feature-card">
-                                    <i class="fas fa-code"></i>
-                                    <h5>کدنویسی</h5>
-                                    <p>کمک در نوشتن و دیباگ کد</p>
+                            <div class="col-md-6">
+                                <div class="suggestion-card">
+                                    <h5>نوشتن یک نامه تشکر</h5>
+                                    <p>برای مصاحبه‌کننده شغلی</p>
                                 </div>
                             </div>
-                            <div class="col-md-4">
-                                <div class="feature-card">
-                                    <i class="fas fa-question-circle"></i>
-                                    <h5>پاسخ به سوالات</h5>
-                                    <p>پاسخ دقیق به پرسش‌های شما</p>
+                            <div class="col-md-6">
+                                <div class="suggestion-card">
+                                    <h5>برنامه‌ریزی یک سفر</h5>
+                                    <p>برای دیدن شفق قطبی در نروژ</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="suggestion-card">
+                                    <h5>یک حقیقت جالب بگو</h5>
+                                    <p>درباره امپراتوری روم</p>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Messages will be added here dynamically -->
+
+                    <!--
+                        Example Message Structure (to be generated by JS)
+                        <div class="message-container">
+                            <div class="message-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="message-wrapper">
+                                <div class="message-content user-message">
+                                    <p>This is a user message.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="message-container">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-wrapper">
+                                <div class="message-content bot-message">
+                                    <p>This is a bot response.</p>
+                                </div>
+                            </div>
+                        </div>
+                     -->
                 </div>
 
                 <!-- Message Input Area -->
                 <div class="message-input-container">
                     <div class="message-input-wrapper">
                         <div class="message-input-box">
-                            <div class="message-input-box-inner">
-                                <textarea id="message-input" placeholder="پیامی بنویسید..." class="form-control"></textarea>
-                            </div>
-                            <div class="input-buttons">
-                                <button class="btn attach-btn" id="attach-btn">
-                                    <i class="fas fa-paperclip"></i>
-                                </button>
-                                <button class="btn send-btn" id="send-btn">
-                                    <i class="fas fa-paper-plane"></i>
-                                </button>
-                            </div>
+                            <textarea id="message-input" placeholder="پیامی بنویسید..." class="form-control"></textarea>
+                            <button class="btn send-btn" id="send-btn">
+                                <i class="fas fa-arrow-up"></i>
+                            </button>
                         </div>
                         <div class="message-info">
                             <small>ChatGPT می‌تواند اشتباه کند. اطلاعات مهم را بررسی کنید.</small>
@@ -101,419 +156,22 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Sidebar -->
-            <div class="col-auto sidebar" id="sidebar">
-                <!-- Desktop toggle button -->
-                <div class="sidebar-header">
-                    <button class="btn toggle-sidebar-btn desktop-toggle" id="toggle-sidebar-desktop">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
-                
-                <!-- Section 1: New Chat, Search Chat, Gallery -->
-                <div class="sidebar-section">
-                    <button class="btn new-chat-btn">
-                        <i class="fas fa-plus"></i> <span class="label">چت تازه</span>
-                    </button>
-                    <button class="btn search-chat-btn">
-                        <i class="fas fa-search"></i> <span class="label">جستجوی چت</span>
-                    </button>
-                    <button class="btn gallery-btn">
-                        <i class="fas fa-images"></i> <span class="label">گالری</span>
-                    </button>
-                </div>
-
-                <!-- Section 2: Explore -->
-                <div class="sidebar-section">
-                    <h6>کشف مدل‌ها</h6>
-                    <button class="btn explore-btn">
-                        <i class="fas fa-compass"></i> <span class="label">اکسپلور</span>
-                    </button>
-                </div>
-
-                <!-- Section 3: Projects -->
-                <div class="sidebar-section">
-                    <h6>پروژه‌ها</h6>
-                    <ul class="sidebar-list">
-                        <li><a href="#"><i class="fas fa-folder"></i> <span class="label">پروژه ۱</span></a></li>
-                        <li><a href="#"><i class="fas fa-folder"></i> <span class="label">پروژه ۲</span></a></li>
-                        <li><a href="#"><i class="fas fa-plus-circle"></i> <span class="label">پروژه جدید</span></a></li>
-                    </ul>
-                </div>
-
-                <!-- Section 4: Chat List -->
-                <div class="sidebar-section chat-list-section">
-                    <h6>چت‌ها</h6>
-                    <ul class="sidebar-list">
-                        <li>
-                            <a href="#">
-                                <span class="label">گفتگوی امروز</span>
-                                <button class="btn sidebar-more-btn">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                    <div class="dropdown-menu">
-                                        <div class="dropdown-item"><i class="fas fa-share-alt"></i> اشتراک گذاری</div>
-                                        <div class="dropdown-item"><i class="fas fa-edit"></i> تغییر نام</div>
-                                        <div class="dropdown-item"><i class="fas fa-folder-plus"></i> افزودن به پروژه</div>
-                                        <div class="dropdown-divider"></div>
-                                        <div class="dropdown-item"><i class="fas fa-archive"></i> آرشیو کردن</div>
-                                        <div class="dropdown-item text-danger"><i class="fas fa-trash-alt"></i> حذف کردن</div>
-                                    </div>
-                                </button>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#">
-                                <span class="label">سوال درباره کد</span>
-                                <button class="btn sidebar-more-btn">
-                                    <i class="fas fa-ellipsis-v"></i>
-                                    <div class="dropdown-menu">
-                                        <div class="dropdown-item"><i class="fas fa-share-alt"></i> اشتراک گذاری</div>
-                                        <div class="dropdown-item"><i class="fas fa-edit"></i> تغییر نام</div>
-                                        <div class="dropdown-item"><i class="fas fa-folder-plus"></i> افزودن به پروژه</div>
-                                        <div class="dropdown-divider"></div>
-                                        <div class="dropdown-item"><i class="fas fa-archive"></i> آرشیو کردن</div>
-                                        <div class="dropdown-item text-danger"><i class="fas fa-trash-alt"></i> حذف کردن</div>
-                                    </div>
-                                </button>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                
-                <!-- User Profile Section (Fixed at bottom) -->
-                <div class="user-profile-section">
-                    <div class="user-profile-container">
-                        <div class="user-avatar">
-                            <i class="fas fa-user-circle"></i>
-                        </div>
-                        <div class="user-info">
-                            <span class="user-name">کاربر گرامی</span>
-                        </div>
-                        <button class="btn user-menu-btn">
-                            <i class="fas fa-chevron-up"></i>
-                            <div class="dropdown-menu user-dropdown-menu">
-                                <div class="dropdown-item"><i class="fas fa-phone"></i> شماره تماس کاربر</div>
-                                <div class="dropdown-item"><i class="fas fa-sync"></i> تمدید بسته</div>
-                                <div class="dropdown-item"><i class="fas fa-briefcase"></i> مدیریت فضای کاری</div>
-                                <div class="dropdown-item"><i class="fas fa-code"></i> پلتفرم توسعه دهندگان</div>
-                            <div class="dropdown-item"><i class="fas fa-download"></i> دانلود اپلیکیشن</div>
-                            <div class="dropdown-item"><i class="fas fa-bell"></i> بروزرسانی‌ها</div>
-                            <div class="dropdown-item"><i class="fab fa-telegram"></i> اتصال به ربات تلگرام</div>
-                            <div class="dropdown-divider"></div>
-                            <div class="dropdown-item"><i class="fas fa-palette"></i> شخصی سازی</div>
-                            <div class="dropdown-item"><i class="fas fa-cog"></i> تنظیمات</div>
-                            <div class="dropdown-item text-danger"><i class="fas fa-sign-out-alt"></i> خروج</div>
-                        </div>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
         </div>
     </div>
 
     <!-- Mobile overlay for sidebar -->
     <div class="mobile-overlay" id="mobile-overlay"></div>
-    
-    <!-- Search Chat Modal -->
-    <div class="search-chat-modal" id="search-chat-modal">
-        <div class="search-chat-container">
-            <div class="search-chat-header">
-                <div class="search-input-container">
-                    <i class="fas fa-search search-icon"></i>
-                    <input type="text" id="chat-search-input" placeholder="جستجو در چت‌ها..." class="form-control">
-                </div>
-                <button class="btn close-search-btn" id="close-search-btn">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="search-chat-divider"></div>
-            <div class="search-chat-content">
-                <div class="new-chat-option">
-                    <i class="fas fa-plus"></i>
-                    <span>چت تازه</span>
-                </div>
-                
-                <!-- Recent Chats Sections -->
-                <div class="chat-time-section">
-                    <h6 class="time-heading">دیروز</h6>
-                    <div class="chat-list">
-                        <div class="chat-item">
-                            <i class="fas fa-comment"></i>
-                            <div class="chat-content">
-                                <div class="chat-title">گفتگو درباره هوش مصنوعی</div>
-                                <div class="chat-preview">آخرین پیام: چطور می‌توانم از هوش مصنوعی در کسب و کارم استفاده کنم؟</div>
-                            </div>
-                            <button class="btn more-options-btn">
-                                <i class="fas fa-ellipsis-v"></i>
-                                <div class="dropdown-menu">
-                                    <div class="dropdown-item"><i class="fas fa-share-alt"></i> اشتراک گذاری</div>
-                                    <div class="dropdown-item"><i class="fas fa-edit"></i> تغییر نام</div>
-                                    <div class="dropdown-item"><i class="fas fa-folder-plus"></i> افزودن به پروژه</div>
-                                    <div class="dropdown-divider"></div>
-                                    <div class="dropdown-item"><i class="fas fa-archive"></i> آرشیو کردن</div>
-                                    <div class="dropdown-item text-danger"><i class="fas fa-trash-alt"></i> حذف کردن</div>
-                                </div>
-                            </button>
-                        </div>
-                        <div class="chat-item">
-                            <i class="fas fa-comment"></i>
-                            <div class="chat-content">
-                                <div class="chat-title">سوال درباره برنامه‌نویسی</div>
-                                <div class="chat-preview">آخرین پیام: تفاوت بین فریم‌ورک‌های React و Angular چیست؟</div>
-                            </div>
-                            <button class="btn more-options-btn">
-                                <i class="fas fa-ellipsis-v"></i>
-                                <div class="dropdown-menu">
-                                    <div class="dropdown-item"><i class="fas fa-share-alt"></i> اشتراک گذاری</div>
-                                    <div class="dropdown-item"><i class="fas fa-edit"></i> تغییر نام</div>
-                                    <div class="dropdown-item"><i class="fas fa-folder-plus"></i> افزودن به پروژه</div>
-                                    <div class="dropdown-divider"></div>
-                                    <div class="dropdown-item"><i class="fas fa-archive"></i> آرشیو کردن</div>
-                                    <div class="dropdown-item text-danger"><i class="fas fa-trash-alt"></i> حذف کردن</div>
-                                </div>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="chat-time-section">
-                    <h6 class="time-heading">در طی هفت روز گذشته</h6>
-                    <div class="chat-list">
-                        <div class="chat-item">
-                            <i class="fas fa-comment"></i>
-                            <div class="chat-content">
-                                <div class="chat-title">ترجمه متن انگلیسی</div>
-                                <div class="chat-preview">آخرین پیام: لطفا این متن را به فارسی ترجمه کن: The importance of AI in modern technology.</div>
-                            </div>
-                        </div>
-                        <div class="chat-item">
-                            <i class="fas fa-comment"></i>
-                            <div class="chat-content">
-                                <div class="chat-title">کمک در نوشتن مقاله</div>
-                                <div class="chat-preview">آخرین پیام: چطور می‌توانم یک مقدمه قوی برای مقاله‌ام درباره تغییرات اقلیمی بنویسم؟</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="chat-time-section">
-                    <h6 class="time-heading">در طی یک ماه گذشته</h6>
-                    <div class="chat-list">
-                        <div class="chat-item">
-                            <i class="fas fa-comment"></i>
-                            <div class="chat-content">
-                                <div class="chat-title">پروژه طراحی وب‌سایت</div>
-                                <div class="chat-preview">آخرین پیام: فایل‌های طراحی را بررسی کردم، نظرات خود را ارسال می‌کنم.</div>
-                            </div>
-                            <button class="btn more-options-btn">
-                                <i class="fas fa-ellipsis-v"></i>
-                                <div class="dropdown-menu">
-                                    <div class="dropdown-item"><i class="fas fa-share-alt"></i> اشتراک گذاری</div>
-                                    <div class="dropdown-item"><i class="fas fa-edit"></i> تغییر نام</div>
-                                    <div class="dropdown-item"><i class="fas fa-folder-plus"></i> افزودن به پروژه</div>
-                                    <div class="dropdown-divider"></div>
-                                    <div class="dropdown-item"><i class="fas fa-archive"></i> آرشیو کردن</div>
-                                    <div class="dropdown-item text-danger"><i class="fas fa-trash-alt"></i> حذف کردن</div>
-                                </div>
-                            </button>
-                        </div>
-                        <div class="chat-item">
-                            <i class="fas fa-comment"></i>
-                            <div class="chat-content">
-                                <div class="chat-title">راهنمایی برای خرید لپ‌تاپ</div>
-                                <div class="chat-preview">آخرین پیام: لپ‌تاپ مناسب برای برنامه‌نویسی و طراحی گرافیک چیست؟</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Additional Pages (Hidden by Default) -->
-    <div class="additional-pages">
-        <!-- Subscription Page -->
-        <div class="page" id="subscription-page">
-            <h2>تمدید بسته</h2>
-            <div class="row">
-                <div class="col-md-4">
-                    <div class="card plan-card">
-                        <div class="card-header">
-                            <h5>بسته پایه</h5>
-                        </div>
-                        <div class="card-body">
-                            <h3>رایگان</h3>
-                            <ul>
-                                <li>دسترسی به GPT-3.5</li>
-                                <li>سرعت پاسخگویی استاندارد</li>
-                                <li>دسترسی در ساعات شلوغی محدود</li>
-                            </ul>
-                            <button class="btn btn-primary">انتخاب بسته</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card plan-card featured">
-                        <div class="card-header">
-                            <h5>بسته پرو</h5>
-                        </div>
-                        <div class="card-body">
-                            <h3>۲۰ دلار / ماه</h3>
-                            <ul>
-                                <li>دسترسی به GPT-4</li>
-                                <li>سرعت پاسخگویی بالا</li>
-                                <li>دسترسی بدون محدودیت</li>
-                                <li>اولویت در ساعات شلوغی</li>
-                            </ul>
-                            <button class="btn btn-primary">انتخاب بسته</button>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-4">
-                    <div class="card plan-card">
-                        <div class="card-header">
-                            <h5>بسته تیم</h5>
-                        </div>
-                        <div class="card-body">
-                            <h3>۵۰ دلار / ماه</h3>
-                            <ul>
-                                <li>دسترسی به تمام مدل‌ها</li>
-                                <li>سرعت پاسخگویی فوق‌العاده</li>
-                                <li>مدیریت کاربران</li>
-                                <li>داشبورد اختصاصی تیم</li>
-                                <li>پشتیبانی اختصاصی</li>
-                            </ul>
-                            <button class="btn btn-primary">انتخاب بسته</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Updates Page -->
-        <div class="page" id="updates-page">
-            <h2>به‌روزرسانی‌ها</h2>
-            <div class="updates-list">
-                <div class="update-item">
-                    <div class="update-date">۱۵ مرداد ۱۴۰۲</div>
-                    <h5>نسخه ۴.۲ منتشر شد</h5>
-                    <p>بهبود عملکرد در پردازش تصاویر و افزایش دقت پاسخ‌ها</p>
-                </div>
-                <div class="update-item">
-                    <div class="update-date">۲ مرداد ۱۴۰۲</div>
-                    <h5>پشتیبانی از زبان‌های جدید</h5>
-                    <p>اضافه شدن پشتیبانی از ۱۰ زبان جدید به سیستم</p>
-                </div>
-                <div class="update-item">
-                    <div class="update-date">۱۰ تیر ۱۴۰۲</div>
-                    <h5>بهبود رابط کاربری</h5>
-                    <p>طراحی مجدد بخش‌هایی از رابط کاربری برای تجربه بهتر</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Customization Page -->
-        <div class="page" id="customization-page">
-            <h2>شخصی‌سازی</h2>
-            <div class="customization-options">
-                <div class="option-group">
-                    <h5>تم</h5>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="theme" id="theme-dark" checked>
-                        <label class="form-check-label" for="theme-dark">
-                            تیره
-                        </label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="theme" id="theme-light">
-                        <label class="form-check-label" for="theme-light">
-                            روشن
-                        </label>
-                    </div>
-                </div>
-                <div class="option-group">
-                    <h5>اندازه متن</h5>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="font-size" id="font-small">
-                        <label class="form-check-label" for="font-small">
-                            کوچک
-                        </label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="font-size" id="font-medium" checked>
-                        <label class="form-check-label" for="font-medium">
-                            متوسط
-                        </label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="font-size" id="font-large">
-                        <label class="form-check-label" for="font-large">
-                            بزرگ
-                        </label>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Settings Page -->
-        <div class="page" id="settings-page">
-            <h2>تنظیمات</h2>
-            <div class="settings-options">
-                <div class="option-group">
-                    <h5>حساب کاربری</h5>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">ایمیل</label>
-                        <input type="email" class="form-control" id="email" value="user@example.com">
-                    </div>
-                    <div class="mb-3">
-                        <label for="name" class="form-label">نام</label>
-                        <input type="text" class="form-control" id="name" value="کاربر نمونه">
-                    </div>
-                    <button class="btn btn-primary">ذخیره تغییرات</button>
-                </div>
-                <div class="option-group">
-                    <h5>امنیت</h5>
-                    <div class="mb-3">
-                        <label for="current-password" class="form-label">رمز عبور فعلی</label>
-                        <input type="password" class="form-control" id="current-password">
-                    </div>
-                    <div class="mb-3">
-                        <label for="new-password" class="form-label">رمز عبور جدید</label>
-                        <input type="password" class="form-control" id="new-password">
-                    </div>
-                    <div class="mb-3">
-                        <label for="confirm-password" class="form-label">تکرار رمز عبور جدید</label>
-                        <input type="password" class="form-control" id="confirm-password">
-                    </div>
-                    <button class="btn btn-primary">تغییر رمز عبور</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- File Upload Modal -->
+    <!-- File Upload Modal (If we keep it) -->
     <div class="modal fade" id="upload-modal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">آپلود تصویر</h5>
+                    <h5 class="modal-title">آپلود فایل</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <div class="upload-area" id="upload-area">
-                        <i class="fas fa-cloud-upload-alt"></i>
-                        <p>تصویر را اینجا رها کنید یا کلیک کنید</p>
-                        <input type="file" id="file-input" accept="image/*" hidden>
-                    </div>
-                    <div class="preview-area" id="preview-area">
-                        <img id="preview-image" src="" alt="پیش‌نمایش">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">انصراف</button>
-                    <button type="button" class="btn btn-primary" id="upload-btn">آپلود</button>
+                    <p>آپلود فایل در این نسخه پشتیبانی نمی‌شود.</p>
                 </div>
             </div>
         </div>
